@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medical RAG Chatbot</title>
+</head>
+<body>
+
+<h2>Medical RAG Chatbot</h2>
+
+<form method="POST">
+    <input type="text" name="query" placeholder="Ask medical question" required>
+    <button type="submit">Ask</button>
+</form>
+
+<hr>
+
+{% for msg in messages %}
+    {% if msg.role == "user" %}
+        <p><strong>User:</strong> {{ msg.content }}</p>
+    {% elif msg.role == "assistant" %}
+        <p><strong>Assistant:</strong> {{ msg.content | nl2br }}</p>
+    {% endif %}
+{% endfor %}
+
+<hr>
+
+<a href="{{ url_for('clear') }}">Clear Chat</a>
+
+<p style="color:red;">
+⚠️ This chatbot is for informational purposes only.
+</p>
+
+</body>
+</html>

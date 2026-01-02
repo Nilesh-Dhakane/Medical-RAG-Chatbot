@@ -1,0 +1,4 @@
+.env
+/Medical_RAG_Chatbot.egg-info
+/logs
+/venv
